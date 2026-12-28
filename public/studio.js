@@ -17,47 +17,12 @@ const motion = matchMedia('(prefers-reduced-motion: reduce)');
 
 let active = 0;
 const scene = view.querySelector('.studio-scene');
-const illustrations = [
-  `<div class="review">
-    <strong>Bid review</strong>
-    <div><span>Buyer eligibility</span><b>✓ Verified</b></div>
-    <div><span>Listing status</span><b>✓ Open</b></div>
-    <div><span>Bid amount</span><b>✓ In range</b></div>
-    <footer>Submit bid →</footer>
-  </div>`,
-  `<div class="review">
-    <strong>Position overview</strong>
-    <div><span>Units listed</span><b>2,500</b></div>
-    <div><span>Highest bid</span><b>$18.40 / unit</b></div>
-    <div><span>Transaction value</span><b>$46,000</b></div>
-    <div class="steps"><span>Listed</span><span>Bid accepted</span><span>Closing</span></div>
-  </div>`,
-  `<div class="review checkout">
-    <img src="images/sticker-blitz.png" alt="Sticker Blitz">
-    <div><span>Custom die-cut stickers</span><b>× 50</b></div>
-    <div><span>Shipping</span><b>Standard</b></div>
-    <footer>Checkout →</footer>
-  </div>`,
-  `<div class="flow">
-    <span>Jira<small>Issue resolved</small></span>
-    <span>Forge<small>Publish update</small></span>
-    <span>Confluence<small>Release notes</small></span>
-  </div>`,
-  `<div class="devices">
-    <div><strong>Tasks</strong><span>✓ Design review</span><span>○ Test checkout</span></div>
-    <div><strong>Tasks</strong><span>✓ Design review</span><span>○ Test checkout</span></div>
-  </div>`,
-  `<div class="flow">
-    <span>React<small>Order form</small></span>
-    <span>Node.js<small>POST /orders</small></span>
-    <span>MongoDB<small>Save order</small></span>
-  </div>`
-];
-const scenes = illustrations.map((content,index)=>{
-  const slide=document.createElement('div');
-  slide.className='studio-slide';
-  slide.style.setProperty('--tone',tasks[index][1]);
-  slide.innerHTML=content;
+const photos = ['team', 'code', 'shop', 'laptop', 'office', 'meeting'];
+const scenes = photos.map(name => {
+  const slide = document.createElement('img');
+  slide.className = 'studio-slide';
+  slide.src = '/images/' + name + '.jpg';
+  slide.alt = '';
   scene.append(slide);
   return slide;
 });

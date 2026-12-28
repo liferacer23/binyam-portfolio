@@ -40,11 +40,11 @@ for(const story of stories){
 <meta property="og:image" content="${site}/images/preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/style.css">
-<link rel="icon" href="/bg.png">
+<link rel="icon" href="/brand.png">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
 </head>
 <body class="story">
-<header class="scrolled"><a class="brand" href="/" aria-label="Binyam Getachew home"><img src="/bg.png" width="40" height="40" alt=""></a>
+<header class="scrolled"><a class="brand" href="/" aria-label="Binyam Getachew home"><img src="/brand.png" width="40" height="40" alt=""></a>
 <nav><a href="/#experience">Experience</a><a href="/#work">Projects</a></nav>
 <a class="social" href="/#contact">Contact ↗</a></header>
 <main>
