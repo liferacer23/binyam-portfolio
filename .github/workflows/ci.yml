@@ -1,0 +1,24 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node --check build.mjs
+      - run: node --check stories.mjs
+      - run: for file in public/*.js; do node --input-type=module --check < "$file" || exit 1; done
+      - run: npm run build
+      - name: Verify published files
+        run: |
+          for file in index.html sitemap.xml robots.txt brand.png images/binyam.png; do
+            test -s "dist/$file" || exit 1
+          done
